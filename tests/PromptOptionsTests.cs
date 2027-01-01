@@ -174,6 +174,50 @@ public class PromptOptionsTests
             new PromptOptions { PresencePenalty = 2.01f });
     }
 
+    // ──────────────── Non-finite values ────────────────
+    // NaN comparisons are always false, so a plain range check let NaN
+    // through every float setter and into the provider request.
+
+    [Theory]
+    [InlineData(float.NaN)]
+    [InlineData(float.PositiveInfinity)]
+    [InlineData(float.NegativeInfinity)]
+    public void Temperature_NonFiniteThrows(float value)
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            new PromptOptions { Temperature = value });
+    }
+
+    [Theory]
+    [InlineData(float.NaN)]
+    [InlineData(float.PositiveInfinity)]
+    [InlineData(float.NegativeInfinity)]
+    public void TopP_NonFiniteThrows(float value)
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            new PromptOptions { TopP = value });
+    }
+
+    [Theory]
+    [InlineData(float.NaN)]
+    [InlineData(float.PositiveInfinity)]
+    [InlineData(float.NegativeInfinity)]
+    public void FrequencyPenalty_NonFiniteThrows(float value)
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            new PromptOptions { FrequencyPenalty = value });
+    }
+
+    [Theory]
+    [InlineData(float.NaN)]
+    [InlineData(float.PositiveInfinity)]
+    [InlineData(float.NegativeInfinity)]
+    public void PresencePenalty_NonFiniteThrows(float value)
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            new PromptOptions { PresencePenalty = value });
+    }
+
     // ──────────────── Factory presets ────────────────
 
     [Fact]

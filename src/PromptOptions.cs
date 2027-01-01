@@ -37,6 +37,19 @@ namespace Prompt
         private float _presencePenalty = 0f;
 
         /// <summary>
+        /// Validates a model parameter against its inclusive range.
+        /// Non-finite values are rejected explicitly: every comparison
+        /// against NaN is false, so a plain range check would let NaN
+        /// through to the provider request.
+        /// </summary>
+        internal static float EnsureInRange(float value, float min, float max, string message)
+        {
+            if (!float.IsFinite(value) || value < min || value > max)
+                throw new ArgumentOutOfRangeException(nameof(value), value, message);
+            return value;
+        }
+
+        /// <summary>
         /// Gets or sets the sampling temperature (0.0–2.0).
         /// Lower values (e.g., 0.0–0.2) make output more focused and deterministic.
         /// Higher values (e.g., 0.8–1.0) make output more random and creative.
@@ -47,13 +60,8 @@ namespace Prompt
         public float Temperature
         {
             get => _temperature;
-            set
-            {
-                if (value < 0f || value > 2f)
-                    throw new ArgumentOutOfRangeException(nameof(value), value,
-                        "Temperature must be between 0.0 and 2.0.");
-                _temperature = value;
-            }
+            set => _temperature = EnsureInRange(value, 0f, 2f,
+                "Temperature must be between 0.0 and 2.0.");
         }
 
         /// <summary>
@@ -85,13 +93,8 @@ namespace Prompt
         public float TopP
         {
             get => _topP;
-            set
-            {
-                if (value < 0f || value > 1f)
-                    throw new ArgumentOutOfRangeException(nameof(value), value,
-                        "TopP must be between 0.0 and 1.0.");
-                _topP = value;
-            }
+            set => _topP = EnsureInRange(value, 0f, 1f,
+                "TopP must be between 0.0 and 1.0.");
         }
 
         /// <summary>
@@ -104,13 +107,8 @@ namespace Prompt
         public float FrequencyPenalty
         {
             get => _frequencyPenalty;
-            set
-            {
-                if (value < -2f || value > 2f)
-                    throw new ArgumentOutOfRangeException(nameof(value), value,
-                        "FrequencyPenalty must be between -2.0 and 2.0.");
-                _frequencyPenalty = value;
-            }
+            set => _frequencyPenalty = EnsureInRange(value, -2f, 2f,
+                "FrequencyPenalty must be between -2.0 and 2.0.");
         }
 
         /// <summary>
@@ -124,13 +122,8 @@ namespace Prompt
         public float PresencePenalty
         {
             get => _presencePenalty;
-            set
-            {
-                if (value < -2f || value > 2f)
-                    throw new ArgumentOutOfRangeException(nameof(value), value,
-                        "PresencePenalty must be between -2.0 and 2.0.");
-                _presencePenalty = value;
-            }
+            set => _presencePenalty = EnsureInRange(value, -2f, 2f,
+                "PresencePenalty must be between -2.0 and 2.0.");
         }
 
         /// <summary>

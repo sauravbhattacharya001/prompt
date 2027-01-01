@@ -156,13 +156,8 @@ namespace Prompt
         public float Temperature
         {
             get => _temperature;
-            set
-            {
-                if (value < 0f || value > 2f)
-                    throw new ArgumentOutOfRangeException(nameof(value), value,
-                        "Temperature must be between 0.0 and 2.0.");
-                _temperature = value;
-            }
+            set => _temperature = PromptOptions.EnsureInRange(value, 0f, 2f,
+                "Temperature must be between 0.0 and 2.0.");
         }
 
         /// <summary>
@@ -188,13 +183,8 @@ namespace Prompt
         public float TopP
         {
             get => _topP;
-            set
-            {
-                if (value < 0f || value > 1f)
-                    throw new ArgumentOutOfRangeException(nameof(value), value,
-                        "TopP must be between 0.0 and 1.0.");
-                _topP = value;
-            }
+            set => _topP = PromptOptions.EnsureInRange(value, 0f, 1f,
+                "TopP must be between 0.0 and 1.0.");
         }
 
         /// <summary>
@@ -205,13 +195,8 @@ namespace Prompt
         public float FrequencyPenalty
         {
             get => _frequencyPenalty;
-            set
-            {
-                if (value < -2f || value > 2f)
-                    throw new ArgumentOutOfRangeException(nameof(value), value,
-                        "FrequencyPenalty must be between -2.0 and 2.0.");
-                _frequencyPenalty = value;
-            }
+            set => _frequencyPenalty = PromptOptions.EnsureInRange(value, -2f, 2f,
+                "FrequencyPenalty must be between -2.0 and 2.0.");
         }
 
         /// <summary>
@@ -222,13 +207,8 @@ namespace Prompt
         public float PresencePenalty
         {
             get => _presencePenalty;
-            set
-            {
-                if (value < -2f || value > 2f)
-                    throw new ArgumentOutOfRangeException(nameof(value), value,
-                        "PresencePenalty must be between -2.0 and 2.0.");
-                _presencePenalty = value;
-            }
+            set => _presencePenalty = PromptOptions.EnsureInRange(value, -2f, 2f,
+                "PresencePenalty must be between -2.0 and 2.0.");
         }
 
         /// <summary>

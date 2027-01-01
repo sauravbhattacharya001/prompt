@@ -107,6 +107,7 @@ public class ConversationTests : IDisposable
     [InlineData(-0.1f)]
     [InlineData(2.1f)]
     [InlineData(float.MaxValue)]
+    [InlineData(float.NaN)]
     public void Temperature_ThrowsOutOfRange_WhenInvalid(float value)
     {
         var conv = new Conversation();
@@ -145,6 +146,7 @@ public class ConversationTests : IDisposable
     [Theory]
     [InlineData(-0.1f)]
     [InlineData(1.1f)]
+    [InlineData(float.NaN)]
     public void TopP_ThrowsOutOfRange_WhenInvalid(float value)
     {
         var conv = new Conversation();
@@ -165,6 +167,7 @@ public class ConversationTests : IDisposable
     [Theory]
     [InlineData(-2.1f)]
     [InlineData(2.1f)]
+    [InlineData(float.NaN)]
     public void FrequencyPenalty_ThrowsOutOfRange_WhenInvalid(float value)
     {
         var conv = new Conversation();
@@ -185,6 +188,7 @@ public class ConversationTests : IDisposable
     [Theory]
     [InlineData(-2.1f)]
     [InlineData(2.1f)]
+    [InlineData(float.NaN)]
     public void PresencePenalty_ThrowsOutOfRange_WhenInvalid(float value)
     {
         var conv = new Conversation();
