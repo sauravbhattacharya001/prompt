@@ -20,7 +20,7 @@ Prompt provides a clean, minimal API for integrating Azure OpenAI into .NET appl
 ## Quick Start
 
 ```bash
-dotnet add package prompt-llm-aoi
+dotnet add package promptlib
 ```
 
 ```csharp
@@ -51,5 +51,5 @@ Console.WriteLine(response);
 ## Links
 
 - [GitHub Repository](https://github.com/sauravbhattacharya001/prompt)
-- [NuGet Package](https://www.nuget.org/packages/prompt-llm-aoi)
+- [NuGet Package](https://www.nuget.org/packages/promptlib)
 - [Changelog](https://github.com/sauravbhattacharya001/prompt/blob/main/CHANGELOG.md)

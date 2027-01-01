@@ -46,7 +46,7 @@ dotnet test
 ```
 prompt/
 ├── src/                     # Library source (175 modules)
-│   ├── Prompt.csproj        # .NET 8.0 library — NuGet package: prompt-llm-aoi
+│   ├── Prompt.csproj        # .NET 8.0 library — NuGet package: promptlib
 │   ├── Main.cs              # Core entry point — GetResponseAsync()
 │   ├── Conversation.cs      # Multi-turn conversation manager
 │   ├── PromptTemplate.cs    # Reusable templates with {{variables}}

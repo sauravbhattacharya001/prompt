@@ -1,11 +1,13 @@
 # Changelog
 
-All notable changes to the `prompt-llm-aoi` NuGet package will be documented in this file.
+All notable changes to the `promptlib` NuGet package will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [7.1.0] - 2027-01-01
 
 ### Security
 - **PromptSecretScanner** — the `private-key` rule now detects two additional standard private-key block headers that previously slipped through a Critical-severity scanner: the encrypted PKCS#8 header (`BEGIN ENCRYPTED PRIVATE KEY`) and the ASCII-armored PGP secret-key block header (`BEGIN PGP PRIVATE KEY BLOCK`). The prior `(RSA|EC|DSA|OPENSSH)?` type group matched only the bare and typed unencrypted headers, so an encrypted PKCS#8 key or an exported PGP secret key was not flagged at all. Regression tests cover both new headers plus a negative case for the public PGP block.
@@ -15,6 +17,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **PromptOptions / Conversation** — the float model parameters (`Temperature`, `TopP`, `FrequencyPenalty`, `PresencePenalty`) now reject non-finite values. The setters validated with plain range comparisons, and every comparison against NaN is false, so `float.NaN` slipped through all eight setters and flowed into the provider request instead of failing fast. Both classes now share one internal range check that rejects NaN and infinities with the same `ArgumentOutOfRangeException` as out-of-range values. Regression tests cover NaN and both infinities for each `PromptOptions` parameter and NaN for each `Conversation` parameter.
 - **PromptSecretScanner** — phone-number and SSN redaction is now length- and separator-preserving. Both categories previously used fixed-shape prefixes (`***-***-` / `***-**-` plus the last four digits) that fabricated a canonical grouping for every match: this destroyed the original length and separators (e.g. `+1 (555) 123-4567` collapsed to a 12-char `***-***-4567`, and a space-separated `123 45 6789` was forced to hyphens) and, for SSNs, revealed the last four digits — the most sensitive part. Both branches now share a `MaskDigits(value, keepLastDigits)` helper that masks digits in place while leaving separators untouched, and SSNs reveal no digits (`keepLastDigits: 0`).
 - **PromptSecretScanner** — email redaction no longer leaks address structure for short local parts. The redactor took the first two characters of the entire match (`value[..2]`), so a single-character local part captured the literal `@` and produced a malformed result (e.g. `x@y.io` → `x@***@***.io`). It now splits on the first `@`, revealing only the first character of the local part and the final TLD label (e.g. `john.doe@example.com` → `j***@***.com`, `x@y.io` → `x***@***.io`). 5 regression tests added.
+
+- **Broad correctness hardening since 7.0.0** — this release rolls up 147 commits since the 7.0.0 publish (2026-06-16), most of them targeted bug fixes with regression tests across the response and stream parsers, secret scanner, circuit breaker, retry policy, PromptGuard and injection detector, router, rate limiter, token budget and counter, diff/merge, chat formatter, tag manager, cache containment, and configuration validation (rate limiter, retry, circuit breaker, sentinel, and model-parameter inputs now fail fast on invalid values instead of misbehaving later). No public API signatures were removed or changed; the only renamed members were on a private nested type.
 
 ### Added
 - **PromptLatencyBudgetAdvisor** - 12th agentic sibling: detects latency-cost risks in prompts (oversized prompt, chain-of-thought expansion, unbounded output, exhaustive coverage, serial tool chains, retry loops, heavy multimodal inputs, serializable fanout, missing output cap, streaming disabled) and produces a budgeted P0-first playbook with estimated savings, plus an optimized draft annotated with a `# LATENCY_BUDGET` block. Pure, deterministic, no I/O. 26 passing xUnit tests.

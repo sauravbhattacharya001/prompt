@@ -75,7 +75,7 @@ Note: Many test classes are self-contained and don't require these environment v
 
 ## NuGet Package
 
-- **Package ID:** `prompt-llm-aoi`
+- **Package ID:** `promptlib`
 - **Current version:** 3.3.0
 - **Published via:** `dotnet pack` (GeneratePackageOnBuild is enabled)
 

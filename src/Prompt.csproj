@@ -12,7 +12,7 @@
     <RepositoryUrl>https://github.com/sauravbhattacharya001/prompt</RepositoryUrl>
     <PackageProjectUrl>https://github.com/sauravbhattacharya001/prompt</PackageProjectUrl>
     <PackageTags>llm;ai;prompt-engineering;dotnet</PackageTags>
-    <Version>7.0.0</Version>
+    <Version>7.1.0</Version>
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>

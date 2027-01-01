@@ -10,7 +10,7 @@ This guide walks you through setting up and using the Prompt library for Azure O
 ## Installation
 
 ```bash
-dotnet add package prompt-llm-aoi
+dotnet add package promptlib
 ```
 
 ## Configuration
